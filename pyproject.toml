@@ -22,8 +22,8 @@ classifiers = [
   "Programming Language :: Python :: Implementation :: PyPy",
 ]
 dependencies = [
-    "oarepo[rdm,tests]>=14.0.0,<15.0.0",
-    "invenio-jobs>=10.0.0,<11.0.0",
+    "oarepo>=15.0.0b10.dev0,<16",
+    "invenio-jobs>=12.0.0,<13.0.0",
     "invenio-oaipmh-scythe>=0.13.0",
     "json5",
     "rich", # for cmdline pretty printing
@@ -41,16 +41,14 @@ Homepage = "https://github.com/oarepo/oarepo-oaipmh-harvester"
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=7.1.2",
+    "oarepo[tests]>=15.0.0b10.dev0,<16",
 ]
 tests = [
-    "pytest-oarepo",
-    "oarepo-model>=6.0.0,<7.0.0",
-    "oarepo-rdm>=9.0.0,<10.0.0",
+    "oarepo[tests]>=15.0.0b10.dev0,<16",
+    "pytest-oarepo>=8.0.0a1,<9.0.0",
+    "oarepo-model>=8.0.0a1,<9.0.0",
+    "oarepo-rdm>=11.0.0a1,<12.0.0",
     "pytest-mock"
-]
-oarepo14=[
-    "oarepo[rdm,tests]>=14.0.0,<15.0.0",
 ]
 
 # jobs are created dynamically for now
