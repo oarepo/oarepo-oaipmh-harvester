@@ -57,7 +57,7 @@ class HarvesterDumper(SearchDumper):
 class OAIHarvesterAggregate(BaseAggregate):
     """An aggregate of information about an OAI-PMH harvester."""
 
-    model: OAIHarvesterAggregateModel  # ty: ignore[invalid-attribute-override] monkeytype
+    model: OAIHarvesterAggregateModel  # ty: ignore[incompatible-attribute-override] monkeytype
 
     model_cls = OAIHarvesterAggregateModel  # ty: ignore[invalid-assignment] monkeytype
     """The model class for the request."""
