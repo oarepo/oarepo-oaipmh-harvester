@@ -90,6 +90,22 @@ class HarvestersFixture(FixtureMixin):
                 current_oai_harvester_service.create(system_identity, harvester_data)
             except Exception:  # noqa BLE001 fallback is ok
                 db.session.rollback()
+                # Preserve managers assigned in the admin panel and add managers
+                # from YAML without creating duplicate user assignments.
+                existing = current_oai_harvester_service.read(system_identity, harvester_data["id"])
+                existing_managers = existing.data.get("harvest_managers") or []
+                yaml_managers = harvester_data.get("harvest_managers") or []
+
+                merged_managers = []
+                seen_user_ids = set()
+                for manager in existing_managers + yaml_managers:
+                    user_id = str(manager["user"])
+                    if user_id not in seen_user_ids:
+                        merged_managers.append(manager)
+                        seen_user_ids.add(user_id)
+
+                harvester_data["harvest_managers"] = merged_managers
+
                 current_oai_harvester_service.update(system_identity, harvester_data["id"], harvester_data)
 
             db.session.commit()
