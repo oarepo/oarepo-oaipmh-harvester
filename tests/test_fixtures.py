@@ -58,3 +58,18 @@ def test_harvesters_fixture_community(app, db, search_clear):
         'oai-service{"model": "test", "publish": false, "community": "my-community"}',
         "other",
     ]
+
+
+def test_managers_merge(app, db, search_clear, users):
+    fixture = HarvestersFixture(search_paths=[], filename="oai_harvesters.yaml")
+    entry = {
+        "id": "fixture",
+        "name": "Fixture harvester",
+        "base-url": "https://example.org/oai",
+        "metadata-prefix": "oai_dc",
+    }
+    fixture.create({**entry, "harvest-manager": [users[0].email]})
+    fixture.create({**entry, "harvest-manager": [users[0].email, {"user": "999"}]})
+
+    harvester = current_oai_harvester_service.read(system_identity, "fixture").to_dict()
+    assert harvester["harvest_managers"] == [{"user": str(users[0].id)}, {"user": "999"}]
